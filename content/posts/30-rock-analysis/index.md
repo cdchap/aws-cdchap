@@ -1,7 +1,7 @@
 ---
 title: 30 Rock Analysis
 date: 2024-04-17T00:05:13.000Z
-draft: true
+draft: false
 tags:
   - python
 categories:
@@ -16,7 +16,7 @@ Some basic expoloritory analysis with [30 Rock Data](https://www.kaggle.com/data
 
 ## Introduction
 
-In this post we will explore some 30 Rock data from. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.
+In this post we will explore some 30 Rock data. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.
 
 ## Libraries
 
