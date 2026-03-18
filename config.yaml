@@ -52,6 +52,7 @@ ignoreFiles:
   - \.qmd$
   - \.ipynb$
   - \.py$
+  - \.csv$
 
 markup:
   goldmark:
