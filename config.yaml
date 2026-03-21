@@ -23,8 +23,8 @@ params:
     # defaultTheme: dark
     defaultTheme: auto
     homeInfoParams:
-        Title: It's a blog 😳 
-        Content: A blog where the author learns various technologies, and then writes about it.
+        Title: Chapman Football Blog 🏈
+        Content: A blog where the author writes about football and other things.
 
     ShowCodeCopyButtons: true
     socialIcons: # optional

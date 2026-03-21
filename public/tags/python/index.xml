@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Python on cdchap</title>
+    <link>http://localhost:1313/tags/python/</link>
+    <description>Recent content in Python on cdchap</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 17 Apr 2024 00:05:13 +0000</lastBuildDate><atom:link href="http://localhost:1313/tags/python/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>30 Rock Analysis</title>
+      <link>http://localhost:1313/posts/30-rock-analysis/</link>
+      <pubDate>Wed, 17 Apr 2024 00:05:13 +0000</pubDate>
+      
+      <guid>http://localhost:1313/posts/30-rock-analysis/</guid>
+      <description>&lt;p&gt;&lt;strong&gt;TLDR:&lt;/strong&gt;
+Some basic expoloritory analysis with &lt;a href=&#34;https://www.kaggle.com/datasets/bcruise/30-rock-episode-data&#34;&gt;30 Rock Data&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;In this post we will explore some 30 Rock data. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.&lt;/p&gt;
+&lt;h2 id=&#34;libraries&#34;&gt;Libraries&lt;/h2&gt;
+&lt;p&gt;For this analysis we will be using the below Python libraries.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Pandas for working with data frames&lt;/li&gt;
+&lt;li&gt;matplotlib.pyplot for creating plots and adjusting features&lt;/li&gt;
+&lt;li&gt;matplotlib.mdates for working with date formatting&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;import&lt;/span&gt; pandas &lt;span style=&#34;color:#66d9ef&#34;&gt;as&lt;/span&gt; pd
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;import&lt;/span&gt; matplotlib.pyplot &lt;span style=&#34;color:#66d9ef&#34;&gt;as&lt;/span&gt; plt
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;import&lt;/span&gt; matplotlib.dates &lt;span style=&#34;color:#66d9ef&#34;&gt;as&lt;/span&gt; mdates
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;create-data-frames&#34;&gt;Create Data Frames&lt;/h2&gt;
+&lt;p&gt;The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the &lt;code&gt;.read_csv&lt;/code&gt; method. It is important to know what type of data the dataframes contain. Using pandas&amp;rsquo; &lt;code&gt;.dtypes&lt;/code&gt; property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column &lt;code&gt;original_air_data&lt;/code&gt; is showing as on &lt;code&gt;object&lt;/code&gt;; it might be more helpful for it to be a &lt;code&gt;datetime&lt;/code&gt; data type.&lt;/p&gt;</description>
+    </item>
+    
+  </channel>
+</rss>

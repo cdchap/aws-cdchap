@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Rose Bowl Win Probability | cdchap</title>
+<meta name="keywords" content="football">
+<meta name="description" content="TLDR:
+Create a plot that shows the win probability throughout the 2024 Rose Bowl Game using data from College Football Database API. You can click here to go to the full code.
+Introduction
+What follows is the step by step approach that I took to plot the win probability for both teams in the 2024 Rose Bowl Game. The task is pretty straight forward. The api provides the exact data needed for the plot and one could make this plot with one api call. However I did seek to add a little more to the plot that I believe enhances the representation. Things like using the team colors for the lines, adding the final score with logos, and using quarter endings as the x tick marks. To achieve this there was additional data needed and a little extra work that needed to be done.">
+<meta name="author" content="">
+<link rel="canonical" href="http://localhost:1313/posts/rose-bowl-win-probability/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5cfc680b1eeaeef9efbced92d46c2a9e876b72ee14fba85846afc4cff9e6e6f8.css" integrity="sha256-XPxoCx7q7vnvvO2S1Gwqnodrcu4U&#43;6hYRq/Ez/nm5vg=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/rose-bowl-win-probability/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="cdchap (Alt + H)">cdchap</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch">
+                </ul>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="http://localhost:1313/categories/" title="Categories">
+                    <span>Categories</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title">
+      Rose Bowl Win Probability
+    </h1>
+    <div class="post-meta"><span title='2024-04-03 21:41:02 -0500 CDT'>April 3, 2024</span>&nbsp;·&nbsp;15 min
+
+</div>
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">Table of Contents</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#introduction" aria-label="Introduction">Introduction</a></li>
+                <li>
+                    <a href="#libraries" aria-label="Libraries">Libraries</a></li>
+                <li>
+                    <a href="#configure-cfbd" aria-label="Configure CFBD">Configure CFBD</a></li>
+                <li>
+                    <a href="#load-teams" aria-label="Load Teams">Load Teams</a></li>
+                <li>
+                    <a href="#find-rose-bowl" aria-label="Find Rose Bowl">Find Rose Bowl</a></li>
+                <li>
+                    <a href="#rose-bowl-win-probability" aria-label="Rose Bowl Win Probability">Rose Bowl Win Probability</a></li>
+                <li>
+                    <a href="#get-play-by-play" aria-label="Get Play by play">Get Play by play</a></li>
+                <li>
+                    <a href="#merge-the-data-frames" aria-label="Merge the Data Frames">Merge the Data Frames</a></li>
+                <li>
+                    <a href="#plot" aria-label="Plot">Plot</a><ul>
+                        
+                <li>
+                    <a href="#x-tick-marks" aria-label="X Tick Marks">X Tick Marks</a></li>
+                <li>
+                    <a href="#the-plot" aria-label="The Plot">The Plot</a></li>
+                <li>
+                    <a href="#the-annotation" aria-label="The Annotation">The Annotation</a></li></ul>
+                </li>
+                <li>
+                    <a href="#conclusion" aria-label="Conclusion">Conclusion</a></li>
+                <li>
+                    <a href="#full-code" aria-label="Full Code">Full Code</a><ul>
+                        
+                <li>
+                    <a href="#technology" aria-label="Technology">Technology</a>
+                </li>
+            </ul>
+            </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><p><strong>TLDR:</strong>
+Create a plot that shows the win probability throughout the 2024 Rose Bowl Game using data from <a href="https://collegefootballdata.com/">College Football Database API</a>. You can <a href="#full-code">click here</a> to go to the full code.</p>
+<h2 id="introduction">Introduction<a hidden class="anchor" aria-hidden="true" href="#introduction">#</a></h2>
+<p>What follows is the step by step approach that I took to plot the win probability for both teams in the 2024 Rose Bowl Game. The task is pretty straight forward. The api provides the exact data needed for the plot and one could make this plot with one api call. However I did seek to add a little more to the plot that I believe enhances the representation. Things like using the team colors for the lines, adding the final score with logos, and using quarter endings as the x tick marks. To achieve this there was additional data needed and a little extra work that needed to be done.</p>
+<p>The end result of this work is shown below:</p>
+<figure>
+    <img loading="lazy" src="rose-bowl-2024.png"/> <figcaption>
+            2024 Rose Bowl Win Probability Chart
+        </figcaption>
+</figure>
+
+<p>The data used for this analysis is from the <a href="https://collegefootballdata.com/">College Football Database API</a>. I am sure that the process could be done more efficiently. I am learning process, and sometimes I wanted just to try things. For example at one point I rename a column from &ldquo;play_id&rdquo; to &ldquo;id&rdquo;. Not necessary, but I wanted to try out the <code>.rename()</code> method in Pandas. There are other such examples in the code.</p>
+<h2 id="libraries">Libraries<a hidden class="anchor" aria-hidden="true" href="#libraries">#</a></h2>
+<p>There are just three libraries needed to create the plot. The <code>import</code> statements are show below. Note the additional statements regarding <code>matplotlib</code>. These imports are needed for the logos and final score annotation that is shown. The plot can be understood without that information, it is something a little extra.</p>
+<p>Where <code>pandas</code> and <code>matplotlib</code> are both common libraries, the <code>cfbd</code> library may not be. It provides a convenient way to work with the api, but first it needs to be installed.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pip install cfbd
+</span></span></code></pre></div><p>Then the imports.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> cfbd
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> matplotlib.pyplot <span style="color:#66d9ef">as</span> plt
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> matplotlib.offsetbox <span style="color:#f92672">import</span> OffsetImage, AnnotationBbox
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> matplotlib.image <span style="color:#66d9ef">as</span> mpimg
+</span></span></code></pre></div><h2 id="configure-cfbd">Configure CFBD<a hidden class="anchor" aria-hidden="true" href="#configure-cfbd">#</a></h2>
+<p>In order to use the <code>cfbd</code> library it needs to be configured with an api key. The keys are free to obtain and can be requested from <a href="https://collegefootballdata.com/key">here</a>. Once you have your key you can use the below code to configure.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>configuration <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>Configuration()
+</span></span><span style="display:flex;"><span>configuration<span style="color:#f92672">.</span>api_key[<span style="color:#e6db74">&#39;Authorization&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;your-api-key&#39;</span>
+</span></span><span style="display:flex;"><span>configuration<span style="color:#f92672">.</span>api_key_prefix[<span style="color:#e6db74">&#39;Authorization&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Bearer&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>api_config <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>ApiClient(configuration)
+</span></span></code></pre></div><p>Now that it is configured we can use it to make a call to the api to get some data.</p>
+<h2 id="load-teams">Load Teams<a hidden class="anchor" aria-hidden="true" href="#load-teams">#</a></h2>
+<p>One of the features that I wanted to include in the plot was to have the lines representing the different teams be the correct team colors. This is one of the values that is returned when a request is made to the <code>teams</code> api end point. To get all of the teams you can execute the below code.</p>
+<p><em>NOTE: there are other parameters if you want to narrow the api call</em></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>teams_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>TeamsApi(api_config)
+</span></span><span style="display:flex;"><span>teams <span style="color:#f92672">=</span> teams_api<span style="color:#f92672">.</span>get_fbs_teams()
+</span></span></code></pre></div><p>To see what the <code>teams</code> endpoint returns you can take a look at the <a href="https://api.collegefootballdata.com/api/docs/?url=/api-docs.json#/">documentation</a>. I do know that it returns a teams <code>color</code> and <code>alt_color</code>, so I made a teams data frame with those values, as well as the <code>id</code> and <code>school</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>teams_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([dict(id <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>id, school <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>school, color <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>color, alt_color <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>alt_color) <span style="color:#66d9ef">for</span> t <span style="color:#f92672">in</span> teams])
+</span></span></code></pre></div><p>We will come back to the <code>teams_df</code> later. The next step is to find the data for the 2024 Rose Bowl</p>
+<h2 id="find-rose-bowl">Find Rose Bowl<a hidden class="anchor" aria-hidden="true" href="#find-rose-bowl">#</a></h2>
+<p>For games we can use the <code>GamesApi</code> to get the data. This time we will add more parameters to the request, unlike the teams request where we just got all of the teams. The code is similar to the above teams request where the <code>GamesApi</code> is passed the configuration and then a call is made with the <code>get_games</code> method. This is where the parameters are passed. A year is required, so 2023 is passed. The default season type is &lsquo;regular&rsquo;, however we know that the Rose Bowl is a <code>postseason</code> game, so we set that as the <code>season_type</code>. With the parameters set this way we would get all of the post season games back from the api. Since we are only looking for the Rose Bowl we can narrow it down by passing a team we know that is in the game, so we pass the <code>team</code> parameter with a value of &lsquo;Michigan&rsquo;. The api will now return all of the post season games(2) that Michigan was involved in.</p>
+<p>We will use this information to extract the Rose Bowl ID later to make a call to win probability and plays endpoints.</p>
+<p><em><strong>NOTE: if we passed Alabama as the team it would return just the Rose Bowl, making extracting the ID slightly easier, however I wanted to make a similar plot of the National Championship game for practice. Having both bowl games for Michigan would be helpful for that</strong></em></p>
+<p>As you will see below we create a data frame for the postseason games a little differently. Instead of specific data columns we just take in all of the data returned and create the data frame.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>games_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>GamesApi(api_config)
+</span></span><span style="display:flex;"><span>postseason_um_games <span style="color:#f92672">=</span> games_api<span style="color:#f92672">.</span>get_games(year<span style="color:#f92672">=</span><span style="color:#ae81ff">2023</span>, season_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;postseason&#39;</span>, team<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Michigan&#39;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># DF of Michigan Post season games</span>
+</span></span><span style="display:flex;"><span>postseason_um_games_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([g<span style="color:#f92672">.</span>to_dict() <span style="color:#66d9ef">for</span> g <span style="color:#f92672">in</span> postseason_um_games])
+</span></span></code></pre></div><p>The next step is to make a slice of the <code>teams_df</code> of the home and away teams of the Rose Bowl. We do this by creating a mask, and then filtering out those teams from the <code>teams_df</code>. The final bit of code in below section is to assign variables for the Rose Bowl ID <code>rose_bowl_id</code> and all the data from the <code>games_df</code> for the Rose Bowl-<code>rb</code>. These will be needed as parameters for the api calls for the win probability and play information respectively.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rose_bowl_teams_mask <span style="color:#f92672">=</span> (teams_df[<span style="color:#e6db74">&#39;school&#39;</span>] <span style="color:#f92672">==</span> postseason_um_games_df[<span style="color:#e6db74">&#39;home_team&#39;</span>][<span style="color:#ae81ff">0</span>]) <span style="color:#f92672">|</span> (teams_df[<span style="color:#e6db74">&#39;school&#39;</span>] <span style="color:#f92672">==</span> postseason_um_games_df[<span style="color:#e6db74">&#39;away_team&#39;</span>][<span style="color:#ae81ff">0</span>]) 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>rose_bowl_teams <span style="color:#f92672">=</span> teams_df[rose_bowl_teams_mask]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>rose_bowl_id <span style="color:#f92672">=</span> postseason_um_games_df[<span style="color:#e6db74">&#39;id&#39;</span>][<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>rb <span style="color:#f92672">=</span> postseason_um_games_df<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">0</span>]
+</span></span></code></pre></div><h2 id="rose-bowl-win-probability">Rose Bowl Win Probability<a hidden class="anchor" aria-hidden="true" href="#rose-bowl-win-probability">#</a></h2>
+<p>Conveniently the api has an endpoint that returns the win probability, for the home team, for each play throughout the game. This is the data that is going to be shown on the plot. To get the data is a similar process as before. We pass our api configuration to the <strong>MetricsApi</strong> this time, then use the <code>get_win_probability_data</code> method. We pass the <code>rose_bowl_id</code> ,that we assigned previously, as the <code>gam_id</code> parameter.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e">#get win prob</span>
+</span></span><span style="display:flex;"><span>probability_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>MetricsApi(api_config)
+</span></span><span style="display:flex;"><span>rose_bowl_win_prob <span style="color:#f92672">=</span> probability_api<span style="color:#f92672">.</span>get_win_probability_data(game_id<span style="color:#f92672">=</span>int(rose_bowl_id))
+</span></span></code></pre></div><p>With the data in hand we next create a data frame and I renamed the column <code>play_id</code> to just <code>id</code> because that is the column name that is used on the plays data frame that we will create soon. Eventually we will be merging these data frames together and it makes the code a little easier to understand in the merge statement if they both have the same name for these values.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Make a DF with the plays in the win prob</span>
+</span></span><span style="display:flex;"><span>rb_wp_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([p<span style="color:#f92672">.</span>to_dict() <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> rose_bowl_win_prob])
+</span></span><span style="display:flex;"><span>rb_wp_df <span style="color:#f92672">=</span> rb_wp_df<span style="color:#f92672">.</span>rename(columns<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#39;play_id&#39;</span> : <span style="color:#e6db74">&#39;id&#39;</span>})
+</span></span></code></pre></div><p>The MetricsApi is great, and returns all of the data we need, but there is one issue that needs to be dealt with. The plot I wanted to make had the win probability of both teams. Our data frame only has values for <code>home_win_prob</code>. To make a column called <code>away_win_prob</code> we use the following code:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>rb_wp_df[<span style="color:#e6db74">&#39;away_win_prob&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">-</span> rb_wp_df[<span style="color:#e6db74">&#39;home_win_prob&#39;</span>] 
+</span></span></code></pre></div><p>That settles the win probability data frame for now. Soon we will merge with the play data frame that will be talked about next. The win probability data has the data that we want to plot, however it is missing when the plays happen within the context of the game clock. For this data we will go back to the api.</p>
+<h2 id="get-play-by-play">Get Play by play<a hidden class="anchor" aria-hidden="true" href="#get-play-by-play">#</a></h2>
+<p>As mentioned earlier a crucial bit of data is not available from the Metrics api. That is, which quarter each play is in. To get this data we can make a call to an endpoint that gives us information about every play in the game. To achieve that we go through the same process as before, setting up the api and making a call. This the parameters are <code>season_type</code>, <code>year</code>, <code>week</code>, and <code>team</code>. For team we are using the variable we assigned the Rose Bowl data and selecting the home team, <code>rb['home_team']</code>, or &ldquo;Michigan&rdquo;. Then we create a data frame with the returned data.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># get data for play by play</span>
+</span></span><span style="display:flex;"><span>play_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>PlaysApi(api_config)
+</span></span><span style="display:flex;"><span>rb_plays <span style="color:#f92672">=</span> play_api<span style="color:#f92672">.</span>get_plays(season_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;postseason&#39;</span>, year<span style="color:#f92672">=</span><span style="color:#ae81ff">2023</span>, week<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>, team<span style="color:#f92672">=</span>rb[<span style="color:#e6db74">&#39;home_team&#39;</span>])
+</span></span><span style="display:flex;"><span>rb_plays_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([p<span style="color:#f92672">.</span>to_dict() <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> rb_plays])
+</span></span></code></pre></div><p>The <code>rb_plays_df</code> has several columns we are not interested in. We could have omitted these columns with the same technique we created the <code>teams_df</code>. Fo this data frame I wanted to try passing a list of column names that we want.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e">#filter df to have only the columns needed</span>
+</span></span><span style="display:flex;"><span>filter_columns <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#39;id&#39;</span>, <span style="color:#e6db74">&#39;play_number&#39;</span>, <span style="color:#e6db74">&#39;period&#39;</span>, <span style="color:#e6db74">&#39;clock&#39;</span>]
+</span></span><span style="display:flex;"><span>rb_plays_df_filtered <span style="color:#f92672">=</span> rb_plays_df[filter_columns]
+</span></span></code></pre></div><p>With the new data frame in place, there is another issue that needs to be dealt with. The <code>clock</code> column is still in a json format, and it contains the the quarter data that we need to make the x-axis ticks we need for our plot. To move this data into their own columns we use Pandas <code>json_noralize()</code> method and assign those to a variable. Then we we add those columns to the our data frame so that we have columns for <code>period</code>, <code>minutes</code>, and <code>seconds</code> (the key value pairs contained in the <code>clock</code> json). We use the Pandas <code>concat()</code> method for this, where we pass the data frame and clock variable in a list, and indicate that we want them to be columns with the axis parameter. Finally we drop the <code>clock</code> column, as it is no longer needed.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># normalize clock data and drop te clock column</span>
+</span></span><span style="display:flex;"><span>clock <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>json_normalize(rb_plays_df_filtered[<span style="color:#e6db74">&#39;clock&#39;</span>])
+</span></span><span style="display:flex;"><span>rb_plays_df_filtered <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>concat([rb_plays_df_filtered, clock], axis<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>rb_plays_df_filtered <span style="color:#f92672">=</span> rb_plays_df_filtered<span style="color:#f92672">.</span>drop(<span style="color:#e6db74">&#39;clock&#39;</span>, axis<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span></code></pre></div><p>Now our <code>rb_plays_df_filtered</code> data frame only contains the values we are interested in. The next step is to combine it with the <code>rb_wp_df</code> data frame so that we are dealing with one data frame for our plot. We can achieve this because both data frames have a play ID that are the same for each data frame.</p>
+<h2 id="merge-the-data-frames">Merge the Data Frames<a hidden class="anchor" aria-hidden="true" href="#merge-the-data-frames">#</a></h2>
+<p>To merge the data frames we have been working with we use the Pandas <code>merge()</code> method and do a left join, keeping all of the plays from the win probability data frame. We do this because the win probability contains one more play than the plays data frame. That being the kick off, where the initial, or pregame, win probability value is.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>plays_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>merge(rb_wp_df, rb_plays_df_filtered, how<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;left&#39;</span>, on<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;id&#39;</span>)
+</span></span></code></pre></div><p>With the merge complete, we are nearly ready to plot our data. There is one issue that needs to be addressed however. The final play in our data frame has a NA value in the <code>period</code> column. To correct this we give it a value of 5. Why 5? This will come into play when we plot our data frame. Each play has a <code>period</code> value which is what quarter the the play took place in. The Rose Bowl went into overtime, so all plays in overtime have a value of 5. Since the final play took place in overtime, we give it the correct value.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>plays_df[<span style="color:#e6db74">&#39;period&#39;</span>] <span style="color:#f92672">=</span> plays_df[<span style="color:#e6db74">&#39;period&#39;</span>]<span style="color:#f92672">.</span>fillna(<span style="color:#ae81ff">5</span>)
+</span></span></code></pre></div><p>The final step is to filter to have only the columns we will need from the <code>plays_df</code>. This data frame (<code>plays_df_filtered</code>) is what we will use for our plot. I did leave some columns that are unused, in the event that I want to annotate the plot with play information, those columns being play_text, minutes, and seconds.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>play_column_filter <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#39;id&#39;</span>, <span style="color:#e6db74">&#39;play_text&#39;</span>, <span style="color:#e6db74">&#39;home&#39;</span>, <span style="color:#e6db74">&#39;away&#39;</span>, <span style="color:#e6db74">&#39;home_score&#39;</span>, <span style="color:#e6db74">&#39;away_score&#39;</span>,<span style="color:#e6db74">&#39;home_win_prob&#39;</span>, <span style="color:#e6db74">&#39;away_win_prob&#39;</span>, <span style="color:#e6db74">&#39;period&#39;</span>, <span style="color:#e6db74">&#39;minutes&#39;</span>, <span style="color:#e6db74">&#39;seconds&#39;</span>, <span style="color:#e6db74">&#39;play_number_x&#39;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>plays_df_filtered <span style="color:#f92672">=</span> plays_df[play_column_filter]
+</span></span></code></pre></div><h2 id="plot">Plot<a hidden class="anchor" aria-hidden="true" href="#plot">#</a></h2>
+<h3 id="x-tick-marks">X Tick Marks<a hidden class="anchor" aria-hidden="true" href="#x-tick-marks">#</a></h3>
+<p>The plot I wanted to create was one that had quarter endings as tick marks, and have a label with something like &ldquo;End of 1st&rdquo;. To achieve this I created a dictionary with numbers 0-5 as the key, and a string for the label. Next I filtered the data frame to have only the unique values for the period, which are 1-5 (this is the reason that we filled the NA with a value of 5 earlier) and created two empty lists.</p>
+<p>Looping over the unique periods data frame slice we find the index of the last occurrence of each period. That is we find the last play of each quarter. That way the tick can be aligned with that play. When append the values of the index to the <code>xtick_position</code> and the value of the <code>period_labels</code> to the <code>xtick_labels</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Create the dictionary to map period values to labels</span>
+</span></span><span style="display:flex;"><span>period_labels <span style="color:#f92672">=</span> {<span style="color:#ae81ff">0</span>: <span style="color:#e6db74">&#39;start&#39;</span>, <span style="color:#ae81ff">1</span>: <span style="color:#e6db74">&#39;End 1st&#39;</span>, <span style="color:#ae81ff">2</span>: <span style="color:#e6db74">&#39;End 2nd&#39;</span>, <span style="color:#ae81ff">3</span>: <span style="color:#e6db74">&#39;End 3rd&#39;</span>, <span style="color:#ae81ff">4</span>: <span style="color:#e6db74">&#39;End 4th&#39;</span>, <span style="color:#ae81ff">5</span>: <span style="color:#e6db74">&#39;End OT&#39;</span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Get unique period values</span>
+</span></span><span style="display:flex;"><span>unique_periods <span style="color:#f92672">=</span> plays_df_filtered[<span style="color:#e6db74">&#39;period&#39;</span>]<span style="color:#f92672">.</span>unique()
+</span></span><span style="display:flex;"><span>xtick_positions <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>xtick_labels <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create tick positions and labels</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> period <span style="color:#f92672">in</span> sorted(unique_periods):
+</span></span><span style="display:flex;"><span>    index <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[plays_df_filtered[<span style="color:#e6db74">&#39;period&#39;</span>] <span style="color:#f92672">==</span> period]<span style="color:#f92672">.</span>index[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>    xtick_positions<span style="color:#f92672">.</span>append(index)
+</span></span><span style="display:flex;"><span>    xtick_labels<span style="color:#f92672">.</span>append(period_labels[period])
+</span></span></code></pre></div><h3 id="the-plot">The Plot<a hidden class="anchor" aria-hidden="true" href="#the-plot">#</a></h3>
+<p>Now that we have the x-axis ticks and labels ready we can get to the business to plotting our data. Starting off with the FiveThirtyEight style and then moving on to assigning the size of the figure.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>plt<span style="color:#f92672">.</span>style<span style="color:#f92672">.</span>use(<span style="color:#e6db74">&#39;fivethirtyeight&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>fig, ax <span style="color:#f92672">=</span> plt<span style="color:#f92672">.</span>subplots(figsize<span style="color:#f92672">=</span> (<span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">12</span>))
+</span></span></code></pre></div><p>Next both the home and away team win probabilities are plotted, being sure to add the team color as the color of the line. In this case the alternate color was used for Michigan, as the blue and red (of Alabama) were too similar to be understood clearly.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Plot</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(plays_df_filtered<span style="color:#f92672">.</span>index, plays_df_filtered[<span style="color:#e6db74">&#39;home_win_prob&#39;</span>], color<span style="color:#f92672">=</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">1</span>][<span style="color:#e6db74">&#39;alt_color&#39;</span>], label<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Michigan Win Probability&#39;</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(plays_df_filtered<span style="color:#f92672">.</span>index, plays_df_filtered[<span style="color:#e6db74">&#39;away_win_prob&#39;</span>], color<span style="color:#f92672">=</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">0</span>][<span style="color:#e6db74">&#39;color&#39;</span>], label<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Alabama Win Probability&#39;</span>)
+</span></span></code></pre></div><p>Next we set some labels so that consumers of the chart will know what they are looking at.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_ylabel(<span style="color:#e6db74">&#39;Win Probability&#39;</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;</span><span style="color:#e6db74">{</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">0</span>][<span style="color:#e6db74">&#39;school&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> v. </span><span style="color:#e6db74">{</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">1</span>][<span style="color:#e6db74">&#39;school&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> 2024 Rose Bowl Win Probability&#39;</span>)
+</span></span></code></pre></div><p>I wanted to have the y-axis ticks to show percentage points at 20% intervals. Achieving this is less work than what was needed for the x-axis.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>yticks <span style="color:#f92672">=</span> [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0.2</span>, <span style="color:#ae81ff">0.4</span>, <span style="color:#ae81ff">0.6</span>, <span style="color:#ae81ff">0.8</span>, <span style="color:#ae81ff">1.0</span>]
+</span></span><span style="display:flex;"><span>ytick_labels <span style="color:#f92672">=</span> [<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>int(<span style="color:#ae81ff">100</span> <span style="color:#f92672">*</span> y)<span style="color:#e6db74">}</span><span style="color:#e6db74">%&#34;</span> <span style="color:#66d9ef">for</span> y <span style="color:#f92672">in</span> yticks]
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_yticks(yticks)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_yticklabels(ytick_labels)
+</span></span></code></pre></div><p>To finish of the the chart I added the x-axis ticks and labels made earlier and ensured that the legend was shown.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Set the x-axis ticks and labels</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_xticks(xtick_positions)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_xticklabels(xtick_labels)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>legend()
+</span></span></code></pre></div><p>The state of the plot at this point is reasonable enough to share. However I had the logos for the teams, provided by College Football Data&rsquo;s maintainer, and wanted to add a little more flare.</p>
+<h3 id="the-annotation">The Annotation<a hidden class="anchor" aria-hidden="true" href="#the-annotation">#</a></h3>
+<p>Using the matplotlib <code>offsetbox</code> and <code>image</code> libraries I was able to achieve what I was looking to do. That is show the final score near the last play index with both the Michigan and Alabama logos.</p>
+<p>Initially we load the images using their file path (I am using Jupyter Lab).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Load the logo images</span>
+</span></span><span style="display:flex;"><span>logo1 <span style="color:#f92672">=</span> mpimg<span style="color:#f92672">.</span>imread(<span style="color:#e6db74">&#39;logos/Michigan.png&#39;</span>)
+</span></span><span style="display:flex;"><span>logo2 <span style="color:#f92672">=</span> mpimg<span style="color:#f92672">.</span>imread(<span style="color:#e6db74">&#39;logos/Alabama.png&#39;</span>)
+</span></span></code></pre></div><p>Next is to create the OffsetImage objects</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Create OffsetImage objects for the logos</span>
+</span></span><span style="display:flex;"><span>image1 <span style="color:#f92672">=</span> OffsetImage(logo1, zoom<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>)  <span style="color:#75715e"># Adjust the zoom factor as needed</span>
+</span></span><span style="display:flex;"><span>image2 <span style="color:#f92672">=</span> OffsetImage(logo2, zoom<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>)
+</span></span></code></pre></div><p>Next I gathered the data needed for the 2 annotation boxes, that is the final play index, win probabilities for both teams, and the scores for both teams.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Get the final play index and win probabilities</span>
+</span></span><span style="display:flex;"><span>final_play_index <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>index[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>home_win_prob <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;home_win_prob&#39;</span>]
+</span></span><span style="display:flex;"><span>away_win_prob <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;away_win_prob&#39;</span>]
+</span></span><span style="display:flex;"><span>final_home_score <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;home_score&#39;</span>]
+</span></span><span style="display:flex;"><span>final_away_score <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;away_score&#39;</span>]
+</span></span></code></pre></div><p>To add the logos to the plot two annotation boxes were created with the data from above. Adjusting the <code>xybox</code> values to place them on the plot where I wanted them (small adjustments were made after the annotation for the final score was added).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Create AnnotationBbox objects for the logos and scores</span>
+</span></span><span style="display:flex;"><span>ab1 <span style="color:#f92672">=</span> AnnotationBbox(image1, (final_play_index, home_win_prob), xybox<span style="color:#f92672">=</span>(<span style="color:#f92672">-</span><span style="color:#ae81ff">60</span>, <span style="color:#ae81ff">52</span>), frameon<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, xycoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;data&#39;</span>, boxcoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;offset points&#39;</span>, pad<span style="color:#f92672">=</span><span style="color:#ae81ff">0.5</span>)
+</span></span><span style="display:flex;"><span>ab2 <span style="color:#f92672">=</span> AnnotationBbox(image2, (final_play_index, home_win_prob), xybox<span style="color:#f92672">=</span>(<span style="color:#ae81ff">50</span>, <span style="color:#ae81ff">52</span>), frameon<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, xycoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;data&#39;</span>, boxcoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;offset points&#39;</span>, pad<span style="color:#f92672">=</span><span style="color:#ae81ff">0.5</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Add the logos and scores to the plot</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>add_artist(ab1)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>add_artist(ab2)
+</span></span></code></pre></div><p>And the final piece to the plot, I added an annotation of the final score and nestled it between the logos.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>annotate(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Final</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">Michigan: </span><span style="color:#e6db74">{</span>final_home_score<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">Alabama: </span><span style="color:#e6db74">{</span>final_away_score<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>, xy<span style="color:#f92672">=</span>(final_play_index, home_win_prob), xytext<span style="color:#f92672">=</span>(<span style="color:#f92672">-</span><span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">10</span>), ha<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;center&#39;</span>, textcoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;offset points&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>plt<span style="color:#f92672">.</span>savefig(<span style="color:#e6db74">&#39;rose-bowl-2024.png&#39;</span>)
+</span></span></code></pre></div><h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
+<p>This was a fun exercise for me, and I would say that this is the first interesting plot that I have made worthy of sharing. I am sure that there are better techniques available to create a plot like this. I hope to learn them as I progress.</p>
+<h2 id="full-code">Full Code<a hidden class="anchor" aria-hidden="true" href="#full-code">#</a></h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> cfbd
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> matplotlib.pyplot <span style="color:#66d9ef">as</span> plt
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> matplotlib.offsetbox <span style="color:#f92672">import</span> OffsetImage, AnnotationBbox
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> matplotlib.image <span style="color:#66d9ef">as</span> mpimg
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>configuration <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>Configuration()
+</span></span><span style="display:flex;"><span>configuration<span style="color:#f92672">.</span>api_key[<span style="color:#e6db74">&#39;Authorization&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;your-api-key&#39;</span>
+</span></span><span style="display:flex;"><span>configuration<span style="color:#f92672">.</span>api_key_prefix[<span style="color:#e6db74">&#39;Authorization&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Bearer&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>api_config <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>ApiClient(configuration)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>teams_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>TeamsApi(api_config)
+</span></span><span style="display:flex;"><span>teams <span style="color:#f92672">=</span> teams_api<span style="color:#f92672">.</span>get_fbs_teams()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>teams_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([dict(id <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>id, school <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>school, color <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>color, alt_color <span style="color:#f92672">=</span> t<span style="color:#f92672">.</span>alt_color) <span style="color:#66d9ef">for</span> t <span style="color:#f92672">in</span> teams])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>games_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>GamesApi(api_config)
+</span></span><span style="display:flex;"><span>postseason_um_games <span style="color:#f92672">=</span> games_api<span style="color:#f92672">.</span>get_games(year<span style="color:#f92672">=</span><span style="color:#ae81ff">2023</span>, season_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;postseason&#39;</span>, team<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Michigan&#39;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># DF of Michigan Post season games</span>
+</span></span><span style="display:flex;"><span>postseason_um_games_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([g<span style="color:#f92672">.</span>to_dict() <span style="color:#66d9ef">for</span> g <span style="color:#f92672">in</span> postseason_um_games])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>rose_bowl_teams_mask <span style="color:#f92672">=</span> (teams_df[<span style="color:#e6db74">&#39;school&#39;</span>] <span style="color:#f92672">==</span> postseason_um_games_df[<span style="color:#e6db74">&#39;home_team&#39;</span>][<span style="color:#ae81ff">0</span>]) <span style="color:#f92672">|</span> (teams_df[<span style="color:#e6db74">&#39;school&#39;</span>] <span style="color:#f92672">==</span> postseason_um_games_df[<span style="color:#e6db74">&#39;away_team&#39;</span>][<span style="color:#ae81ff">0</span>]) 
+</span></span><span style="display:flex;"><span>rose_bowl_teams <span style="color:#f92672">=</span> teams_df[rose_bowl_teams_mask]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>rose_bowl_id <span style="color:#f92672">=</span> postseason_um_games_df[<span style="color:#e6db74">&#39;id&#39;</span>][<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>rb <span style="color:#f92672">=</span> postseason_um_games_df<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#get win prob</span>
+</span></span><span style="display:flex;"><span>probability_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>MetricsApi(api_config)
+</span></span><span style="display:flex;"><span>rose_bowl_win_prob <span style="color:#f92672">=</span> probability_api<span style="color:#f92672">.</span>get_win_probability_data(game_id<span style="color:#f92672">=</span>int(rose_bowl_id))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Make a DF with the plays in the win prob</span>
+</span></span><span style="display:flex;"><span>rb_wp_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([p<span style="color:#f92672">.</span>to_dict() <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> rose_bowl_win_prob])
+</span></span><span style="display:flex;"><span>rb_wp_df <span style="color:#f92672">=</span> rb_wp_df<span style="color:#f92672">.</span>rename(columns<span style="color:#f92672">=</span>{<span style="color:#e6db74">&#39;play_id&#39;</span> : <span style="color:#e6db74">&#39;id&#39;</span>})
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>rb_wp_df[<span style="color:#e6db74">&#39;away_win_prob&#39;</span>] <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">-</span> rb_wp_df[<span style="color:#e6db74">&#39;home_win_prob&#39;</span>] 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># get data for play by play</span>
+</span></span><span style="display:flex;"><span>play_api <span style="color:#f92672">=</span> cfbd<span style="color:#f92672">.</span>PlaysApi(api_config)
+</span></span><span style="display:flex;"><span>rb_plays <span style="color:#f92672">=</span> play_api<span style="color:#f92672">.</span>get_plays(season_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;postseason&#39;</span>, year<span style="color:#f92672">=</span><span style="color:#ae81ff">2023</span>, week<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>, team<span style="color:#f92672">=</span>rb[<span style="color:#e6db74">&#39;home_team&#39;</span>])
+</span></span><span style="display:flex;"><span>rb_plays_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>DataFrame<span style="color:#f92672">.</span>from_records([p<span style="color:#f92672">.</span>to_dict() <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> rb_plays])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Filter to the columns I want to combine with win prob</span>
+</span></span><span style="display:flex;"><span>filter_columns <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#39;id&#39;</span>, <span style="color:#e6db74">&#39;play_number&#39;</span>, <span style="color:#e6db74">&#39;period&#39;</span>, <span style="color:#e6db74">&#39;clock&#39;</span>]
+</span></span><span style="display:flex;"><span>rb_plays_df_filtered <span style="color:#f92672">=</span> rb_plays_df[filter_columns]
+</span></span><span style="display:flex;"><span>clock <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>json_normalize(rb_plays_df_filtered[<span style="color:#e6db74">&#39;clock&#39;</span>])
+</span></span><span style="display:flex;"><span>rb_plays_df_filtered <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>concat([rb_plays_df_filtered, clock], axis<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>rb_plays_df_filtered <span style="color:#f92672">=</span> rb_plays_df_filtered<span style="color:#f92672">.</span>drop(<span style="color:#e6db74">&#39;clock&#39;</span>, axis<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>plays_df <span style="color:#f92672">=</span> pd<span style="color:#f92672">.</span>merge(rb_wp_df, rb_plays_df_filtered, how<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;left&#39;</span>, on<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;id&#39;</span>)
+</span></span><span style="display:flex;"><span>plays_df[<span style="color:#e6db74">&#39;period&#39;</span>] <span style="color:#f92672">=</span> plays_df[<span style="color:#e6db74">&#39;period&#39;</span>]<span style="color:#f92672">.</span>fillna(<span style="color:#ae81ff">5</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>play_column_filter <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#39;id&#39;</span>, <span style="color:#e6db74">&#39;play_text&#39;</span>, <span style="color:#e6db74">&#39;home&#39;</span>, <span style="color:#e6db74">&#39;away&#39;</span>, <span style="color:#e6db74">&#39;home_score&#39;</span>, <span style="color:#e6db74">&#39;away_score&#39;</span>,<span style="color:#e6db74">&#39;home_win_prob&#39;</span>, <span style="color:#e6db74">&#39;away_win_prob&#39;</span>, <span style="color:#e6db74">&#39;period&#39;</span>, <span style="color:#e6db74">&#39;minutes&#39;</span>, <span style="color:#e6db74">&#39;seconds&#39;</span>, <span style="color:#e6db74">&#39;play_number_x&#39;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>plays_df_filtered <span style="color:#f92672">=</span> plays_df[play_column_filter]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create the dictionary to map period values to labels</span>
+</span></span><span style="display:flex;"><span>period_labels <span style="color:#f92672">=</span> {<span style="color:#ae81ff">0</span>: <span style="color:#e6db74">&#39;start&#39;</span>, <span style="color:#ae81ff">1</span>: <span style="color:#e6db74">&#39;End 1st&#39;</span>, <span style="color:#ae81ff">2</span>: <span style="color:#e6db74">&#39;End 2nd&#39;</span>, <span style="color:#ae81ff">3</span>: <span style="color:#e6db74">&#39;End 3rd&#39;</span>, <span style="color:#ae81ff">4</span>: <span style="color:#e6db74">&#39;End 4th&#39;</span>, <span style="color:#ae81ff">5</span>: <span style="color:#e6db74">&#39;End OT&#39;</span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Get unique period values</span>
+</span></span><span style="display:flex;"><span>unique_periods <span style="color:#f92672">=</span> plays_df_filtered[<span style="color:#e6db74">&#39;period&#39;</span>]<span style="color:#f92672">.</span>unique()
+</span></span><span style="display:flex;"><span>xtick_positions <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>xtick_labels <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create tick positions and labels</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> period <span style="color:#f92672">in</span> sorted(unique_periods):
+</span></span><span style="display:flex;"><span>    index <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[plays_df_filtered[<span style="color:#e6db74">&#39;period&#39;</span>] <span style="color:#f92672">==</span> period]<span style="color:#f92672">.</span>index[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>    xtick_positions<span style="color:#f92672">.</span>append(index)
+</span></span><span style="display:flex;"><span>    xtick_labels<span style="color:#f92672">.</span>append(period_labels[period])
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>plt<span style="color:#f92672">.</span>style<span style="color:#f92672">.</span>use(<span style="color:#e6db74">&#39;fivethirtyeight&#39;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#plt.style.use(&#39;ggplot&#39;)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>fig, ax <span style="color:#f92672">=</span> plt<span style="color:#f92672">.</span>subplots(figsize<span style="color:#f92672">=</span> (<span style="color:#ae81ff">20</span>, <span style="color:#ae81ff">12</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Plot</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(plays_df_filtered<span style="color:#f92672">.</span>index, plays_df_filtered[<span style="color:#e6db74">&#39;home_win_prob&#39;</span>], color<span style="color:#f92672">=</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">1</span>][<span style="color:#e6db74">&#39;alt_color&#39;</span>], label<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Michigan Win Probability&#39;</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(plays_df_filtered<span style="color:#f92672">.</span>index, plays_df_filtered[<span style="color:#e6db74">&#39;away_win_prob&#39;</span>], color<span style="color:#f92672">=</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">0</span>][<span style="color:#e6db74">&#39;color&#39;</span>], label<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;Alabama Win Probability&#39;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#ax.set_xlabel(&#39;Play Number&#39;)</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_ylabel(<span style="color:#e6db74">&#39;Win Probability&#39;</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#39;</span><span style="color:#e6db74">{</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">0</span>][<span style="color:#e6db74">&#39;school&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> v. </span><span style="color:#e6db74">{</span>rose_bowl_teams<span style="color:#f92672">.</span>iloc[<span style="color:#ae81ff">1</span>][<span style="color:#e6db74">&#39;school&#39;</span>]<span style="color:#e6db74">}</span><span style="color:#e6db74"> 2024 Rose Bowl Win Probability&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>yticks <span style="color:#f92672">=</span> [<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0.2</span>, <span style="color:#ae81ff">0.4</span>, <span style="color:#ae81ff">0.6</span>, <span style="color:#ae81ff">0.8</span>, <span style="color:#ae81ff">1.0</span>]
+</span></span><span style="display:flex;"><span>ytick_labels <span style="color:#f92672">=</span> [<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>int(<span style="color:#ae81ff">100</span> <span style="color:#f92672">*</span> y)<span style="color:#e6db74">}</span><span style="color:#e6db74">%&#34;</span> <span style="color:#66d9ef">for</span> y <span style="color:#f92672">in</span> yticks]
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_yticks(yticks)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_yticklabels(ytick_labels)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Set the x-axis ticks and labels</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_xticks(xtick_positions)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_xticklabels(xtick_labels)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>legend()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Load the logo images</span>
+</span></span><span style="display:flex;"><span>logo1 <span style="color:#f92672">=</span> mpimg<span style="color:#f92672">.</span>imread(<span style="color:#e6db74">&#39;logos/Michigan.png&#39;</span>)
+</span></span><span style="display:flex;"><span>logo2 <span style="color:#f92672">=</span> mpimg<span style="color:#f92672">.</span>imread(<span style="color:#e6db74">&#39;logos/Alabama.png&#39;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create OffsetImage objects for the logos</span>
+</span></span><span style="display:flex;"><span>image1 <span style="color:#f92672">=</span> OffsetImage(logo1, zoom<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>)  <span style="color:#75715e"># Adjust the zoom factor as needed</span>
+</span></span><span style="display:flex;"><span>image2 <span style="color:#f92672">=</span> OffsetImage(logo2, zoom<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Get the final play index and win probabilities</span>
+</span></span><span style="display:flex;"><span>final_play_index <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>index[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>home_win_prob <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;home_win_prob&#39;</span>]
+</span></span><span style="display:flex;"><span>away_win_prob <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;away_win_prob&#39;</span>]
+</span></span><span style="display:flex;"><span>final_home_score <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;home_score&#39;</span>]
+</span></span><span style="display:flex;"><span>final_away_score <span style="color:#f92672">=</span> plays_df_filtered<span style="color:#f92672">.</span>loc[final_play_index, <span style="color:#e6db74">&#39;away_score&#39;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create AnnotationBbox objects for the logos and scores</span>
+</span></span><span style="display:flex;"><span>ab1 <span style="color:#f92672">=</span> AnnotationBbox(image1, (final_play_index, home_win_prob), xybox<span style="color:#f92672">=</span>(<span style="color:#f92672">-</span><span style="color:#ae81ff">60</span>, <span style="color:#ae81ff">52</span>), frameon<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, xycoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;data&#39;</span>, boxcoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;offset points&#39;</span>, pad<span style="color:#f92672">=</span><span style="color:#ae81ff">0.5</span>)
+</span></span><span style="display:flex;"><span>ab2 <span style="color:#f92672">=</span> AnnotationBbox(image2, (final_play_index, home_win_prob), xybox<span style="color:#f92672">=</span>(<span style="color:#ae81ff">50</span>, <span style="color:#ae81ff">52</span>), frameon<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, xycoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;data&#39;</span>, boxcoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;offset points&#39;</span>, pad<span style="color:#f92672">=</span><span style="color:#ae81ff">0.5</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Add the logos and scores to the plot</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>add_artist(ab1)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>add_artist(ab2)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>annotate(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Final</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">Michigan: </span><span style="color:#e6db74">{</span>final_home_score<span style="color:#e6db74">}</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">Alabama: </span><span style="color:#e6db74">{</span>final_away_score<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>, xy<span style="color:#f92672">=</span>(final_play_index, home_win_prob), xytext<span style="color:#f92672">=</span>(<span style="color:#f92672">-</span><span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">10</span>), ha<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;center&#39;</span>, textcoords<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;offset points&#39;</span>)
+</span></span><span style="display:flex;"><span>plt<span style="color:#f92672">.</span>savefig(<span style="color:#e6db74">&#39;rose-bowl-2024.png&#39;</span>)
+</span></span></code></pre></div><h3 id="technology">Technology<a hidden class="anchor" aria-hidden="true" href="#technology">#</a></h3>
+<ul>
+<li><a href="https://jupyter.org/">Jupyter Lab</a></li>
+<li><a href="https://pandas.pydata.org/docs/">pandas</a></li>
+<li><a href="https://matplotlib.org">matplotlib</a></li>
+<li><a href="https://github.com/CFBD/cfbd-python">cfbd</a></li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/football/">Football</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="http://localhost:1313/posts/30-rock-analysis/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>30 Rock Analysis</span>
+  </a>
+  <a class="next" href="http://localhost:1313/posts/resume-job-desc-comparison-with-openai/">
+    <span class="title">Next »</span>
+    <br>
+    <span>Resume Job Desc Comparison With OpenAI</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+    <span>&copy; 2026 <a href="http://localhost:1313/">cdchap</a></span>
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

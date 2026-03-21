@@ -99,8 +99,12 @@
                 {{- $lang := .Lang}}
                 {{- $separator := or $label_text (not site.Params.disableThemeToggle)}}
                 {{- with site.Home.AllTranslations }}
+                {{- $hasOtherLangs := false }}
+                {{- range . -}}
+                    {{- if ne $lang .Lang }}{{ $hasOtherLangs = true }}{{ end }}
+                {{- end }}
                 <ul class="lang-switch">
-                    {{- if $separator }}<li>|</li>{{ end }}
+                    {{- if and $separator $hasOtherLangs }}<li>|</li>{{ end }}
                     {{- range . -}}
                     {{- if ne $lang .Lang }}
                     <li>
