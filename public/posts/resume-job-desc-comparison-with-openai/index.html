@@ -133,39 +133,7 @@ For brevity the code examples that follow will only contain code necessary to ex
     <div class="post-meta"><span title='2024-02-10 09:45:15 -0600 CST'>February 10, 2024</span>&nbsp;·&nbsp;16 min
 
 </div>
-  </header> <div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
-
-        <div class="inner"><ul>
-                <li>
-                    <a href="#preamble" aria-label="Preamble">Preamble</a></li>
-                <li>
-                    <a href="#technology" aria-label="Technology">Technology</a></li>
-                <li>
-                    <a href="#creating-the-page-locally" aria-label="Creating the Page Locally">Creating the Page Locally</a></li>
-                <li>
-                    <a href="#create-lambda-function" aria-label="Create Lambda function">Create Lambda function</a></li>
-                <li>
-                    <a href="#api-gateway" aria-label="API Gateway">API Gateway</a></li>
-                <li>
-                    <a href="#changing-the-lambda-function-to-desired-request-from-openai" aria-label="Changing the Lambda Function to Desired Request From OpenAI">Changing the Lambda Function to Desired Request From OpenAI</a></li>
-                <li>
-                    <a href="#add-alpinejs-and-fetch-a-response" aria-label="Add AlpineJS and Fetch a Response">Add AlpineJS and Fetch a Response</a></li>
-                <li>
-                    <a href="#deploy-website" aria-label="Deploy Website">Deploy Website</a></li>
-                <li>
-                    <a href="#summary" aria-label="Summary">Summary</a></li>
-                <li>
-                    <a href="#challenges" aria-label="Challenges">Challenges</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
-
+  </header> 
   <div class="post-content"><h2 id="preamble">Preamble<a hidden class="anchor" aria-hidden="true" href="#preamble">#</a></h2>
 <p>The objective of this project was to provide a job description and resume to the <a href="https://platform.openai.com/docs/overview">OpenAI API</a>. The API would then return a short paragraph stating whether the resume was suitable for the job. To accomplish this, a single webpage was created that makes a request to an <a href="https://aws.amazon.com/pm/lambda/">AWS Lambda function</a> which processes the request and returns OpenAI&rsquo;s response.</p>
 <p>For brevity the code examples that follow will only contain code necessary to explain the concept being discussed. When available, relevant links to documentation, or helpful articles will be provided.</p>

@@ -6,7 +6,16 @@
     <description>Recent content in Categories on cdchap</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 17 Apr 2024 00:05:13 +0000</lastBuildDate><atom:link href="http://localhost:1313/categories/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 25 Mar 2026 15:01:13 -0500</lastBuildDate><atom:link href="http://localhost:1313/categories/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Culture</title>
+      <link>http://localhost:1313/categories/culture/</link>
+      <pubDate>Wed, 25 Mar 2026 15:01:13 -0500</pubDate>
+      
+      <guid>http://localhost:1313/categories/culture/</guid>
+      <description></description>
+    </item>
+    
     <item>
       <title>Data Analysis</title>
       <link>http://localhost:1313/categories/data-analysis/</link>
