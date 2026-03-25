@@ -2,27 +2,24 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Posts on cdchap</title>
-    <link>http://localhost:1313/posts/</link>
+    <link>https://www.cdchap.com/posts/</link>
     <description>Recent content in Posts on cdchap</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Mar 2026 15:01:13 -0500</lastBuildDate><atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 25 Mar 2026 15:01:13 -0500</lastBuildDate>
+    <atom:link href="https://www.cdchap.com/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Youth Football Daily Affirmations</title>
-      <link>http://localhost:1313/posts/youth-football-daily-affirmations/</link>
+      <link>https://www.cdchap.com/posts/youth-football-daily-affirmations/</link>
       <pubDate>Wed, 25 Mar 2026 15:01:13 -0500</pubDate>
-      
-      <guid>http://localhost:1313/posts/youth-football-daily-affirmations/</guid>
-      <description>&lt;h1 id=&#34;the-case-for-daily-affirmations&#34;&gt;The Case for Daily Affirmations&lt;/h1&gt;
-&lt;p&gt;Sometime in the mid &amp;rsquo;90s, while I was playing high school football, I read an article in &lt;em&gt;Sports Illustrated&lt;/em&gt;. The article was about a division III college football coach who was taking a non-traditional approach to coaching. The article is lost to me, as I could not find it during an internet search, but the premise stuck with me all this time. In the article, as far as I recall, the coach would encourage/require the players to make daily affirmations. He would stride through formation during pre-practice stretching, talking about how beautiful the day was, and that each and every player belongs there. He would make them repeat phrases aloud. The intent was clear, to me at least, that he was using those affirmations to prepare the players for the practice. To stay focused and build confidence. It seemed to have worked as well. The program was successful, winning many games, and stood in stark contrast to traditionally run programs. For example, the one I was playing for at the time. A top down dictatorship, with strict adherence to what the coaches commanded, all coming from a hard nosed head coach who would lose his temper and scream at people who made mistakes. Fear was one of their main tools of motivation.&lt;/p&gt;</description>
+      <guid>https://www.cdchap.com/posts/youth-football-daily-affirmations/</guid>
+      <description>&lt;p&gt;Sometime in the mid &amp;rsquo;90s, while I was playing high school football, I read an article in &lt;em&gt;Sports Illustrated&lt;/em&gt;. The article was about a division III college football coach who was taking a non-traditional approach to coaching. The article is lost to me, as I could not find it during an internet search, but the premise stuck with me all this time. In the article, as far as I recall, the coach would encourage/require the players to make daily affirmations. He would stride through formation during pre-practice stretching, talking about how beautiful the day was, and that each and every player belongs there. He would make them repeat phrases aloud. The intent was clear, to me at least, that he was using those affirmations to prepare the players for the practice. To stay focused and build confidence. It seemed to have worked as well. The program was successful, winning many games, and stood in stark contrast to traditionally run programs. For example, the one I was playing for at the time. A top down dictatorship, with strict adherence to what the coaches commanded, all coming from a hard nosed head coach who would lose his temper and scream at people who made mistakes. Fear was one of their main tools of motivation.&lt;/p&gt;</description>
     </item>
-    
     <item>
       <title>30 Rock Analysis</title>
-      <link>http://localhost:1313/posts/30-rock-analysis/</link>
+      <link>https://www.cdchap.com/posts/30-rock-analysis/</link>
       <pubDate>Wed, 17 Apr 2024 00:05:13 +0000</pubDate>
-      
-      <guid>http://localhost:1313/posts/30-rock-analysis/</guid>
+      <guid>https://www.cdchap.com/posts/30-rock-analysis/</guid>
       <description>&lt;p&gt;&lt;strong&gt;TLDR:&lt;/strong&gt;
 Some basic expoloritory analysis with &lt;a href=&#34;https://www.kaggle.com/datasets/bcruise/30-rock-episode-data&#34;&gt;30 Rock Data&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
@@ -40,29 +37,24 @@ Some basic expoloritory analysis with &lt;a href=&#34;https://www.kaggle.com/dat
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;create-data-frames&#34;&gt;Create Data Frames&lt;/h2&gt;
 &lt;p&gt;The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the &lt;code&gt;.read_csv&lt;/code&gt; method. It is important to know what type of data the dataframes contain. Using pandas&amp;rsquo; &lt;code&gt;.dtypes&lt;/code&gt; property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column &lt;code&gt;original_air_data&lt;/code&gt; is showing as on &lt;code&gt;object&lt;/code&gt;; it might be more helpful for it to be a &lt;code&gt;datetime&lt;/code&gt; data type.&lt;/p&gt;</description>
     </item>
-    
     <item>
       <title>Rose Bowl Win Probability</title>
-      <link>http://localhost:1313/posts/rose-bowl-win-probability/</link>
+      <link>https://www.cdchap.com/posts/rose-bowl-win-probability/</link>
       <pubDate>Wed, 03 Apr 2024 21:41:02 -0500</pubDate>
-      
-      <guid>http://localhost:1313/posts/rose-bowl-win-probability/</guid>
+      <guid>https://www.cdchap.com/posts/rose-bowl-win-probability/</guid>
       <description>&lt;p&gt;&lt;strong&gt;TLDR:&lt;/strong&gt;
 Create a plot that shows the win probability throughout the 2024 Rose Bowl Game using data from &lt;a href=&#34;https://collegefootballdata.com/&#34;&gt;College Football Database API&lt;/a&gt;. You can &lt;a href=&#34;#full-code&#34;&gt;click here&lt;/a&gt; to go to the full code.&lt;/p&gt;
 &lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
 &lt;p&gt;What follows is the step by step approach that I took to plot the win probability for both teams in the 2024 Rose Bowl Game. The task is pretty straight forward. The api provides the exact data needed for the plot and one could make this plot with one api call. However I did seek to add a little more to the plot that I believe enhances the representation. Things like using the team colors for the lines, adding the final score with logos, and using quarter endings as the x tick marks. To achieve this there was additional data needed and a little extra work that needed to be done.&lt;/p&gt;</description>
     </item>
-    
     <item>
       <title>Resume Job Desc Comparison With OpenAI</title>
-      <link>http://localhost:1313/posts/resume-job-desc-comparison-with-openai/</link>
+      <link>https://www.cdchap.com/posts/resume-job-desc-comparison-with-openai/</link>
       <pubDate>Sat, 10 Feb 2024 09:45:15 -0600</pubDate>
-      
-      <guid>http://localhost:1313/posts/resume-job-desc-comparison-with-openai/</guid>
+      <guid>https://www.cdchap.com/posts/resume-job-desc-comparison-with-openai/</guid>
       <description>&lt;h2 id=&#34;preamble&#34;&gt;Preamble&lt;/h2&gt;
 &lt;p&gt;The objective of this project was to provide a job description and resume to the &lt;a href=&#34;https://platform.openai.com/docs/overview&#34;&gt;OpenAI API&lt;/a&gt;. The API would then return a short paragraph stating whether the resume was suitable for the job. To accomplish this, a single webpage was created that makes a request to an &lt;a href=&#34;https://aws.amazon.com/pm/lambda/&#34;&gt;AWS Lambda function&lt;/a&gt; which processes the request and returns OpenAI&amp;rsquo;s response.&lt;/p&gt;
 &lt;p&gt;For brevity the code examples that follow will only contain code necessary to explain the concept being discussed. When available, relevant links to documentation, or helpful articles will be provided.&lt;/p&gt;</description>
     </item>
-    
   </channel>
 </rss>
