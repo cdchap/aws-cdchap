@@ -4,7 +4,10 @@ date: 2024-04-03T21:41:02-05:00
 draft: false
 tags:
 - football
+- statistics
+- probability
 categories:
+- football
 - data analysis
 ---
 

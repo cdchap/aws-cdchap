@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" dir="auto" data-theme="auto">
 
-<head><meta charset="utf-8">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, nofollow">
 <title>30 Rock Analysis | cdchap</title>
-<meta name="keywords" content="python">
+<meta name="keywords" content="television, 30-rock, viewership">
 <meta name="description" content="TLDR:
 Some basic expoloritory analysis with 30 Rock Data.
 Introduction
@@ -24,16 +24,16 @@ import matplotlib.dates as mdates
 Create Data Frames
 The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the .read_csv method. It is important to know what type of data the dataframes contain. Using pandas&rsquo; .dtypes property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column original_air_data is showing as on object; it might be more helpful for it to be a datetime data type.">
 <meta name="author" content="">
-<link rel="canonical" href="https://www.cdchap.com/posts/30-rock-analysis/">
+<link rel="canonical" href="http://localhost:1313/posts/30-rock-analysis/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.da3211e5ef867bf2b75fd5a6515cfed7195c011e8ab735694e203810a827097b.css" integrity="sha256-2jIR5e&#43;Ge/K3X9WmUVz&#43;1xlcAR6KtzVpTiA4EKgnCXs=" rel="preload stylesheet" as="style">
-<link rel="icon" href="https://www.cdchap.com/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="https://www.cdchap.com/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://www.cdchap.com/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://www.cdchap.com/apple-touch-icon.png">
-<link rel="mask-icon" href="https://www.cdchap.com/safari-pinned-tab.svg">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
 <meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="https://www.cdchap.com/posts/30-rock-analysis/">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/30-rock-analysis/">
 <noscript>
     <style>
         #theme-toggle,
@@ -85,83 +85,13 @@ The dataset from kaggle came in two csv files. The initial step is to read the c
         document.querySelector("html").dataset.theme = 'light';
     }
 
-</script><meta property="og:url" content="https://www.cdchap.com/posts/30-rock-analysis/">
-  <meta property="og:site_name" content="cdchap">
-  <meta property="og:title" content="30 Rock Analysis">
-  <meta property="og:description" content="TLDR: Some basic expoloritory analysis with 30 Rock Data.
-Introduction In this post we will explore some 30 Rock data. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.
-Libraries For this analysis we will be using the below Python libraries.
-Pandas for working with data frames matplotlib.pyplot for creating plots and adjusting features matplotlib.mdates for working with date formatting import pandas as pd import matplotlib.pyplot as plt import matplotlib.dates as mdates Create Data Frames The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the .read_csv method. It is important to know what type of data the dataframes contain. Using pandas’ .dtypes property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column original_air_data is showing as on object; it might be more helpful for it to be a datetime data type.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2024-04-17T00:05:13+00:00">
-    <meta property="article:modified_time" content="2024-04-17T00:05:13+00:00">
-    <meta property="article:tag" content="Python">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="30 Rock Analysis">
-  <meta name="twitter:description" content="TLDR: Some basic expoloritory analysis with 30 Rock Data.
-Introduction In this post we will explore some 30 Rock data. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.
-Libraries For this analysis we will be using the below Python libraries.
-Pandas for working with data frames matplotlib.pyplot for creating plots and adjusting features matplotlib.mdates for working with date formatting import pandas as pd import matplotlib.pyplot as plt import matplotlib.dates as mdates Create Data Frames The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the .read_csv method. It is important to know what type of data the dataframes contain. Using pandas’ .dtypes property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column original_air_data is showing as on object; it might be more helpful for it to be a datetime data type.">
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position":  1 ,
-      "name": "Posts",
-      "item": "https://www.cdchap.com/posts/"
-    }, 
-    {
-      "@type": "ListItem",
-      "position":  2 ,
-      "name": "30 Rock Analysis",
-      "item": "https://www.cdchap.com/posts/30-rock-analysis/"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "30 Rock Analysis",
-  "name": "30 Rock Analysis",
-  "description": "TLDR: Some basic expoloritory analysis with 30 Rock Data.\nIntroduction In this post we will explore some 30 Rock data. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.\nLibraries For this analysis we will be using the below Python libraries.\nPandas for working with data frames matplotlib.pyplot for creating plots and adjusting features matplotlib.mdates for working with date formatting import pandas as pd import matplotlib.pyplot as plt import matplotlib.dates as mdates Create Data Frames The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the .read_csv method. It is important to know what type of data the dataframes contain. Using pandas\u0026rsquo; .dtypes property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column original_air_data is showing as on object; it might be more helpful for it to be a datetime data type.\n",
-  "keywords": [
-    "python"
-  ],
-  "articleBody": "TLDR: Some basic expoloritory analysis with 30 Rock Data.\nIntroduction In this post we will explore some 30 Rock data. The data includes imdb ratings, viewership numbers, and writers of the episodes. We will take a step by step approach to creating plots for ratings and viewership over time.\nLibraries For this analysis we will be using the below Python libraries.\nPandas for working with data frames matplotlib.pyplot for creating plots and adjusting features matplotlib.mdates for working with date formatting import pandas as pd import matplotlib.pyplot as plt import matplotlib.dates as mdates Create Data Frames The dataset from kaggle came in two csv files. The initial step is to read the csv files into pandas dataframes using the .read_csv method. It is important to know what type of data the dataframes contain. Using pandas’ .dtypes property shows the column name and what data type the values are. Comparing the results between the two data frames, it is clear that there is some overlap in the data. Both data frames have columns that hold values for season, episodes, title, and airdates. This information is important when the data frames are merged together. Another interesting thing that is shown by viewing the data types is that the column original_air_data is showing as on object; it might be more helpful for it to be a datetime data type.\nRead the csv into a data frame\nepisode = pd.read_csv('30_rock_episodes.csv') imdb = pd.read_csv('30_rock_imdb.csv') Look at the datatypes of the dataframes\nepisode.dtypes season int64 episode_num_in_season int64 episode_num_overall int64 title object directed_by object written_by object original_air_date object prod_code int64 us_viewers float64 dtype: object imdb.dtypes season int64 episode_num int64 title object original_air_date object imdb_rating float64 total_votes int64 desc object dtype: object Before the data frames can be merged there are a couple of things that need to be done. First is to remove some of the columns from the imdb data frame, leaving only three columns, season, episode_num, imdb_rating, desc (the description is not needed, but kept in case I choose to annotate a point on the plot).\nimdb_filter = imdb[['season', 'episode_num', 'imdb_rating', 'desc']] The second thing before merging is to rename one of the columns in the episode data frame. episode contains to different values for episode numbers, episode_num_in_season and episode_num_overall. The imdb data frame only has the empisode number as it relates to the season. Since episode number is one of the columns that the data frames will eventually be merged on, it makes sense to have the column names match. This is achieved with the .rename() method.\nepisode = episode.rename(columns={'episode_num_in_season': 'episode_num'}) With the column renamed, it is time to merge the them together and double check the results to make sure it was what is expected. One thing to take note of is that while there are columns that would match, season and episode_num, the merge would not work properly with one column alone. So for the .merge() method a list of two columns is passed.\ndf = pd.merge(episode, imdb_filter, on= ['season', 'episode_num']) df.dtypes season int64 episode_num int64 episode_num_overall int64 title object directed_by object written_by object original_air_date object prod_code int64 us_viewers float64 imdb_rating float64 desc object dtype: object A Bit of Exploring Now that there is one data frame that is being used I do a bit of exploring. Fore example checking to see if there are any missing values (.count(), .isna()). Additionally there is a check to see the maximum and minimum imdb ratings.\nna_df = df[df.isna() == True] na_df.count() season 0 episode_num 0 episode_num_overall 0 title 0 directed_by 0 written_by 0 original_air_date 0 prod_code 0 us_viewers 0 imdb_rating 0 desc 0 dtype: int64 df.count() season 138 episode_num 138 episode_num_overall 138 title 138 directed_by 138 written_by 138 original_air_date 138 prod_code 138 us_viewers 138 imdb_rating 138 desc 138 dtype: int64 min_rating = df.imdb_rating.min() max_rating = df.imdb_rating.max() print(f'Min episode rating: {min_rating}\\nMax episode rating: {max_rating}') Min episode rating: 7.3 Max episode rating: 9.0 Getting Ready to Plot - Ratings Scatter Plot Over Time As noted earlier in the post, the original_air_date column has a data type of object. In order to plot correctly (x-axis - over time) it is needed to convert to the datetime data type. Pandas .to_datetime() method is used to achieve this\nNote: Pandas offers different syntax when regerencing columns in a data frame. Below the dot notation is used, df.column_name. Much of the work shown in this post uses bracket notation, df['column_name']. There is no reason for the switching other than trying it out as a learner. One should stay consistent within projects however.\ndf.original_air_date = pd.to_datetime(df.original_air_date) Next the order of the rows in the data frame are important if the plot is to be correct. Using the .sort_values() method from Pandas, the data frame is sorted based on the original_air_date, now with the values being datetime type.\ndf = df.sort_values('original_air_date') With the data sorted, let’s take a look if there are any duplicate rows in the data frame. This is achieved with the duplicated() method. If there are any duplicates they can be removed with the drop_duplicates() method.\n# Check for duplicates duplicates_df = df[df.duplicated()] duplicates_df.shape (1, 11) It would appear that there is a duplicate! Time to remove that.\ndf = df.drop_duplicates() df.shape (137, 11) As shown above, the data frame now has 137 rows. Previoulsy (when checking the .dtypes property) there were 138. The data frame is now ready for plotting.\nScatter Plot - IMDb Ratings Over Time The first plot will be as simple as possible. Using the built in styles of Matplotlibs ‘fivethirtyeight’ style. The data shown on the x-axis is the orginal air date, and the y-axis is the IMDb rating. The plot is then given some labels and adjustments to those labels.\nplt.style.use('fivethirtyeight') plt.figure(figsize=(10, 6)) plt.scatter(df['original_air_date'], df['imdb_rating']) plt.xlabel('Original Air Date') plt.ylabel('IMDb Rating') plt.title('IMDb Ratings') plt.xticks(rotation=45) plt.tight_layout() The above plot looks pretty good with the default styling for ‘fivethirtyeight’. It shows that the episodes have a wide range of IMDb ratings with the highest rating looking to be the last episode. The lowest rating seams to be either the first season or the sixth season. Let’s take a look at some more details about those episodes.\nA data mask is used to filter the desired episodes into a new data frame. Then iterate over the data frame to print out the values. This reveals that the two episodes mentioned earlier as the possible lowest, were in fact rated both at 7.3. The highest rated was the final episode.\n# filter the highest and lowest rated episodes # Create a data mask \u0026 min/max rating data frame high_low_mask = (df['imdb_rating'] == max_rating) | (df['imdb_rating'] == min_rating) high_low_df = df[high_low_mask] # Print episode values for episode in high_low_df.itertuples(): f_string = f'Season: {episode.season}, Episode: {episode.episode_num}, IMDb Ratine: {episode.imdb_rating}' print(f_string) Season: 1, Episode: 1, IMDb Ratine: 7.3 Season: 6, Episode: 20, IMDb Ratine: 7.3 Season: 7, Episode: 12, IMDb Ratine: 9.0 Viewership Over Time The next series of plots will show the viewership of 30 Rock over time. The initial plot is simple, but it has some issues as will soon be obvious. Unlike the ratings plot, which was a scatter plot, the gaps in time between air dates becomes a problem when visualized. There is nothing on the plot to indicate that there were no new episodes being aired at that time. This may cause some confusion for the person reading the plot. Since the purpose of visualizations is to bring clarity to the data, having the plot this way is not ideal. The issue will be addressed in the second iteration. Let’s start with the simple plot.\nAgain using the ‘fivethirtyeight’ styling a slimple line plot is created. The x-axis will be the air dates and the y-axis will be viewers in millons. Listed below are some additions to make the plot more readable.\nThe viewership is scaled by dividing by 1e6 The x-axis dates are formatted using the matplotlib.mdates library The major xticks are located using the matplotlib.mdates library plt.style.use('fivethirtyeight') # Create a figure and axis fig, ax = plt.subplots(figsize=(12, 6)) # Plot the viewership data ax.plot(df['original_air_date'], df['us_viewers'] / 1e6, linewidth=2) # Set the title and labels ax.set_title('30 Rock Viewership Over Time', fontsize=18) ax.set_xlabel('Air Date', fontsize=14) ax.set_ylabel('Viewership (millions)', fontsize=14) # Format the x-axis tick labels ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y')) ax.xaxis.set_major_locator(mdates.YearLocator()) plt.xticks(rotation=45, fontsize=12) # Format the y-axis tick labels plt.yticks(fontsize=12) # Add grid lines ax.grid(axis='y', linestyle='--', alpha=0.7) # Adjust the layout and display the plot plt.tight_layout() Now for some changes that will make the plot easier to understand. To address the disjointed look of the above plot, instead of the original air date, the x-axis will be the episode number. Since many of episode number are the same, the plot will have a separate line for each season. This will also require each line to have their own color.\nBelow is the code for the plot. The key difference between this plot and the one above is the for loop that plots each season on graph. First we get the unique values of the season column of the data frame. This will determine how many plots are created and their corrisponding colors. The ‘plasma’ color scheme is used by creating a varable colors by using the matplotlib.colormaps and indicating how many colors with the length of the seasons. A for loop is used with enumerate(seasons), so that there is access to the index for the colors and the value for the season. Inside the for loop the following occurs:\nFilter season data from data frame assign a color to variable create a plot with the episode number and the viewership, creating markers, and assigning a label for the legend Finally, there is setting of all the labels, adding some grid style, and legend. With that this littel data analysis is finished.\nplt.style.use('fivethirtyeight') fig, ax = plt.subplots(figsize=(12,6)) seasons = df['season'].unique() colors = plt.colormaps['plasma'].resampled(len(seasons)) for i, season in enumerate(seasons): season_data = df[df['season'] == season] color = colors(i) ax.plot(season_data['episode_num'], season_data['us_viewers'] / 1e6, marker='o', label=f'season {season}', color=color) # Set the title and labels ax.set_title('30 Rock Viewership by Season', fontsize=18) ax.set_xlabel('Episode Number in Season', fontsize=14) ax.set_ylabel('Viewership (millions)', fontsize=14) # Format the x-axis tick labels plt.xticks(fontsize=12) # Format the y-axis tick labels plt.yticks(fontsize=12) # Add grid lines ax.grid(axis='y', linestyle='--', alpha=0.7) # Add a legend ax.legend(fontsize=12) # Adjust the layout and display the plot plt.tight_layout() ",
-  "wordCount" : "1707",
-  "inLanguage": "en",
-  "datePublished": "2024-04-17T00:05:13Z",
-  "dateModified": "2024-04-17T00:05:13Z",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.cdchap.com/posts/30-rock-analysis/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "cdchap",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.cdchap.com/favicon.ico"
-    }
-  }
-}
 </script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="nav">
         <div class="logo">
-            <a href="https://www.cdchap.com/" accesskey="h" title="cdchap (Alt + H)">cdchap</a>
+            <a href="http://localhost:1313/" accesskey="h" title="cdchap (Alt + H)">cdchap</a>
             <div class="logo-switches">
                 <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
                     <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
@@ -187,17 +117,17 @@ Pandas for working with data frames matplotlib.pyplot for creating plots and adj
         </div>
         <ul id="menu">
             <li>
-                <a href="https://www.cdchap.com/categories/" title="Categories">
+                <a href="http://localhost:1313/categories/" title="Categories">
                     <span>Categories</span>
                 </a>
             </li>
             <li>
-                <a href="https://www.cdchap.com/tags/" title="Tags">
+                <a href="http://localhost:1313/tags/" title="Tags">
                     <span>Tags</span>
                 </a>
             </li>
             <li>
-                <a href="https://www.cdchap.com/search/" title="Search (Alt &#43; /)" accesskey=/>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
                     <span>Search</span>
                 </a>
             </li>
@@ -443,15 +373,17 @@ Season: 7, Episode: 12, IMDb Ratine: 9.0
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="https://www.cdchap.com/tags/python/">Python</a></li>
+      <li><a href="http://localhost:1313/tags/television/">Television</a></li>
+      <li><a href="http://localhost:1313/tags/30-rock/">30-Rock</a></li>
+      <li><a href="http://localhost:1313/tags/viewership/">Viewership</a></li>
     </ul>
 <nav class="paginav">
-  <a class="prev" href="https://www.cdchap.com/posts/youth-football-daily-affirmations/">
+  <a class="prev" href="http://localhost:1313/posts/youth-football-daily-affirmations/">
     <span class="title">« Prev</span>
     <br>
     <span>Youth Football Daily Affirmations</span>
   </a>
-  <a class="next" href="https://www.cdchap.com/posts/rose-bowl-win-probability/">
+  <a class="next" href="http://localhost:1313/posts/rose-bowl-win-probability/">
     <span class="title">Next »</span>
     <br>
     <span>Rose Bowl Win Probability</span>
@@ -463,7 +395,7 @@ Season: 7, Episode: 12, IMDb Ratine: 9.0
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://www.cdchap.com/">cdchap</a></span> · 
+        <span>&copy; 2026 <a href="http://localhost:1313/">cdchap</a></span> · 
 
     <span>
         Powered by

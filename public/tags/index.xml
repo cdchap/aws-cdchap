@@ -2,38 +2,94 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on cdchap</title>
-    <link>https://www.cdchap.com/tags/</link>
+    <link>http://localhost:1313/tags/</link>
     <description>Recent content in Tags on cdchap</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Wed, 25 Mar 2026 15:01:13 -0500</lastBuildDate>
-    <atom:link href="https://www.cdchap.com/tags/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Football</title>
-      <link>https://www.cdchap.com/tags/football/</link>
+      <title>Coaching</title>
+      <link>http://localhost:1313/tags/coaching/</link>
       <pubDate>Wed, 25 Mar 2026 15:01:13 -0500</pubDate>
-      <guid>https://www.cdchap.com/tags/football/</guid>
+      <guid>http://localhost:1313/tags/coaching/</guid>
       <description></description>
     </item>
     <item>
-      <title>Python</title>
-      <link>https://www.cdchap.com/tags/python/</link>
+      <title>Youth-Sports</title>
+      <link>http://localhost:1313/tags/youth-sports/</link>
+      <pubDate>Wed, 25 Mar 2026 15:01:13 -0500</pubDate>
+      <guid>http://localhost:1313/tags/youth-sports/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>30-Rock</title>
+      <link>http://localhost:1313/tags/30-rock/</link>
       <pubDate>Wed, 17 Apr 2024 00:05:13 +0000</pubDate>
-      <guid>https://www.cdchap.com/tags/python/</guid>
+      <guid>http://localhost:1313/tags/30-rock/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Television</title>
+      <link>http://localhost:1313/tags/television/</link>
+      <pubDate>Wed, 17 Apr 2024 00:05:13 +0000</pubDate>
+      <guid>http://localhost:1313/tags/television/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Viewership</title>
+      <link>http://localhost:1313/tags/viewership/</link>
+      <pubDate>Wed, 17 Apr 2024 00:05:13 +0000</pubDate>
+      <guid>http://localhost:1313/tags/viewership/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Football</title>
+      <link>http://localhost:1313/tags/football/</link>
+      <pubDate>Wed, 03 Apr 2024 21:41:02 -0500</pubDate>
+      <guid>http://localhost:1313/tags/football/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Probability</title>
+      <link>http://localhost:1313/tags/probability/</link>
+      <pubDate>Wed, 03 Apr 2024 21:41:02 -0500</pubDate>
+      <guid>http://localhost:1313/tags/probability/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Statistics</title>
+      <link>http://localhost:1313/tags/statistics/</link>
+      <pubDate>Wed, 03 Apr 2024 21:41:02 -0500</pubDate>
+      <guid>http://localhost:1313/tags/statistics/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ai</title>
+      <link>http://localhost:1313/tags/ai/</link>
+      <pubDate>Sat, 10 Feb 2024 09:45:15 -0600</pubDate>
+      <guid>http://localhost:1313/tags/ai/</guid>
       <description></description>
     </item>
     <item>
       <title>Aws</title>
-      <link>https://www.cdchap.com/tags/aws/</link>
+      <link>http://localhost:1313/tags/aws/</link>
       <pubDate>Sat, 10 Feb 2024 09:45:15 -0600</pubDate>
-      <guid>https://www.cdchap.com/tags/aws/</guid>
+      <guid>http://localhost:1313/tags/aws/</guid>
       <description></description>
     </item>
     <item>
       <title>Openai</title>
-      <link>https://www.cdchap.com/tags/openai/</link>
+      <link>http://localhost:1313/tags/openai/</link>
       <pubDate>Sat, 10 Feb 2024 09:45:15 -0600</pubDate>
-      <guid>https://www.cdchap.com/tags/openai/</guid>
+      <guid>http://localhost:1313/tags/openai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Resume</title>
+      <link>http://localhost:1313/tags/resume/</link>
+      <pubDate>Sat, 10 Feb 2024 09:45:15 -0600</pubDate>
+      <guid>http://localhost:1313/tags/resume/</guid>
       <description></description>
     </item>
   </channel>

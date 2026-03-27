@@ -3,7 +3,9 @@ title: 30 Rock Analysis
 date: 2024-04-17T00:05:13.000Z
 draft: false
 tags:
-  - python
+  - television
+  - 30-rock
+  - viewership
 categories:
   - data analysis
 format: hugo-md

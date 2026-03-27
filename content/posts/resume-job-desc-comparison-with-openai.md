@@ -5,8 +5,10 @@ draft: false
 tags:
 - aws
 - openai
+- ai
+- resume
 categories:
-- cloud
+- tools
 ---
 ## Preamble
 
