@@ -1,2 +1,6 @@
 deploy.sh
 public/
+*.qmd
+*.ipynb
+*.py
+*.csv
